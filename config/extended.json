@@ -1,0 +1,89 @@
+{
+  "planner": "8712e43ceda45decd3b035b9f6f1fb6dcaa829b8ebead51e70277ff5d41d4931",
+  "inputs": {
+    "train": "9441f7d375ab35ff412bff4e10518874b7d87dd8d5a0b5227017df7ec5373761",
+    "calibration": "6817e6cce4596aca53cf11b801466da799b1052f083e3de7890307c9af5eac02",
+    "validation": "cd0aa84dad95be6f1be558af61edda01778743a5017df7111c44f1b59b17c38d",
+    "tune": "bd254fd22eec4f53a0c653bf971b1ed39572e4c61f41930ab03d158e993356b0",
+    "test": "de9e1b94fe2978405d728d09ab8ac18ec3a6d52aa7b7b2ce3b7e340b4acbf672"
+  },
+  "files": {
+    "area": {
+      "name": "area.safetensors",
+      "sha256": "cbdee7f1d3f002e0e48645b3b7f9597e6c979a6b8c974158bb596dfc45fd617e"
+    }
+  },
+  "modes": {
+    "A0": {
+      "adapter": null,
+      "alpha": 0.0,
+      "control": [
+        0.0,
+        0.0,
+        0.45
+      ]
+    },
+    "A": {
+      "adapter": "area",
+      "alpha": 1.0,
+      "control": [
+        0.0,
+        0.0,
+        0.45
+      ]
+    },
+    "B": {
+      "adapter": "area",
+      "alpha": 1.0,
+      "control": [
+        0.5,
+        0.0,
+        0.2
+      ]
+    },
+    "C": {
+      "adapter": "area",
+      "alpha": 1.0,
+      "control": [
+        0.0,
+        0.35,
+        0.2
+      ]
+    },
+    "D": {
+      "adapter": "area",
+      "alpha": 1.0,
+      "control": [
+        0.5,
+        0.35,
+        0.2
+      ]
+    },
+    "S": {
+      "adapter": "area",
+      "alpha": 1.0,
+      "control": [
+        0.0,
+        0.0,
+        0.45
+      ],
+      "cutoff": 10
+    }
+  },
+  "chosen": "area10",
+  "thresholds_met": false,
+  "best_with_base": "area10",
+  "selected_control": "mid",
+  "protocol": "fefd16e6b3272a93753959d40d697d9944e760a7ce800b319924053f635d5ed6",
+  "code": {
+    "predict.py": "b705b80062b6a5d09424bdaaf52ea434a8e9fb0a0d0c63d590ee0fb5f48f8702",
+    "measure.py": "ce4f0e7881ccfdbc202ddad60379d7ddb8caf6ff6d12f73652c7caebe034487f",
+    "adapter.py": "5023cbbdb1fdeaa890fe7d2d86fbcf7eba2aab1a9f676c5e666b1da6fd3b16ca",
+    "selection.py": "140b137ce7ed6a6c470971e48f6462d0862a3fb8a7990da67da3998ed9ddad99"
+  },
+  "extra": true,
+  "decision_time": "2026-12-14T01:47:22+03:00",
+  "input": "193fb7b7fef04901565791a5e120c5570dbd13a04e6482c4e0754485f6af52bd",
+  "secondary": "1719d38372ba22b2c73c80b8433bb8e3631fd5fbad102fadf9844318b6572f7c",
+  "validation_S": "f5d3cb6b16fb82d8f847bf431a88cc09b689ce9d678229a3a109f08e94faf95b"
+}

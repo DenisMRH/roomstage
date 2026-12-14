@@ -1,0 +1,13 @@
+/data/
+/work/
+/weights/
+/runs/
+/.venv*/
+**/__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+.env*
+
+/weights-rank/
+/votes/

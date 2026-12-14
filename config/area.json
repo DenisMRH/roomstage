@@ -1,0 +1,12 @@
+{
+  "seed": 240630,
+  "rank": 8,
+  "batch": 4,
+  "accumulation": 2,
+  "lr": 5e-05,
+  "epochs": 4,
+  "loss": "area",
+  "background": 0.1,
+  "patience": 2,
+  "limit_s": 4000
+}

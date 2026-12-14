@@ -1,0 +1,38 @@
+{
+  "planner": "8712e43ceda45decd3b035b9f6f1fb6dcaa829b8ebead51e70277ff5d41d4931",
+  "inputs": {
+    "train": "9441f7d375ab35ff412bff4e10518874b7d87dd8d5a0b5227017df7ec5373761",
+    "calibration": "6817e6cce4596aca53cf11b801466da799b1052f083e3de7890307c9af5eac02",
+    "validation": "cd0aa84dad95be6f1be558af61edda01778743a5017df7111c44f1b59b17c38d",
+    "tune": "bd254fd22eec4f53a0c653bf971b1ed39572e4c61f41930ab03d158e993356b0",
+    "test": "de9e1b94fe2978405d728d09ab8ac18ec3a6d52aa7b7b2ce3b7e340b4acbf672"
+  },
+  "files": {
+    "area": {
+      "name": "area.safetensors",
+      "sha256": "cbdee7f1d3f002e0e48645b3b7f9597e6c979a6b8c974158bb596dfc45fd617e"
+    },
+    "global": {
+      "name": "global.safetensors",
+      "sha256": "2915dfb20f742ff82ee383a748f9ae1d1044f0038814a35216f6b408e495b3a6"
+    }
+  },
+  "modes": {
+    "S": {
+      "adapter": "area",
+      "alpha": 1.0,
+      "control": [
+        0.0,
+        0.0,
+        0.45
+      ],
+      "cutoff": 10
+    }
+  },
+  "chosen": "area10",
+  "thresholds_met": false,
+  "best_with_base": "area10",
+  "scope": "Дополнительная гипотеза до открытия теста, по наблюдаемой потере фактуры на validation. Веса area10 включены первые 10 итераций, затем отключаются. Маска, начальный шум, текст и расписание совпадают с A0 и A. Без карт.",
+  "decision": "Допуск к тесту на validation при числе срабатываний выше исходной SDXL и среднем SigLIP выше постоянной LoRA. Проверить успех, геометрию и реалистичность на тех же 100 квартирах. Анализ вторичный, выбор основного адаптера и контроля заморожен.",
+  "planned": "2026-12-14T01:43:57+03:00"
+}

@@ -1,0 +1,25 @@
+{
+  "x": "0524efa45b57976020a6dddeb9a3eaf19a61dbd19c38a6ecb6d59f493e61175c",
+  "seed": 815565843,
+  "task": 0,
+  "mode": {
+    "A0": {
+      "sha256": "e871321cceeda704de4733c47f35184d431837eebd4cd63b45471b3a5bd34b41",
+      "reference": "e871321cceeda704de4733c47f35184d431837eebd4cd63b45471b3a5bd34b41",
+      "mae": 0.0,
+      "max_abs": 0.0
+    },
+    "A": {
+      "sha256": "9ab87a85493e6cb05c7841db3c1b65a2253ac1adc7d98ae2a937d76f85db85c6",
+      "reference": "9ab87a85493e6cb05c7841db3c1b65a2253ac1adc7d98ae2a937d76f85db85c6",
+      "mae": 0.0,
+      "max_abs": 0.0
+    },
+    "S": {
+      "sha256": "bf35b8129b287269411ca688c44f707423535153685ca7f19e9aea6b25f4b4ac",
+      "reference": "bf35b8129b287269411ca688c44f707423535153685ca7f19e9aea6b25f4b4ac",
+      "mae": 0.0,
+      "max_abs": 0.0
+    }
+  }
+}

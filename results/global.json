@@ -1,0 +1,62 @@
+{
+  "params": {
+    "seed": 240630,
+    "rank": 8,
+    "batch": 4,
+    "accumulation": 2,
+    "lr": 5e-05,
+    "epochs": 4,
+    "loss": "global",
+    "background": 0.1,
+    "patience": 2,
+    "limit_s": 4000
+  },
+  "base": {
+    "mse": 0.049317311495542526,
+    "inside": 0.120167076587677,
+    "outside": 0.015108829364180565
+  },
+  "trainable": 6287360,
+  "steps_done": 768,
+  "best": {
+    "epoch": 4,
+    "step": 768,
+    "train": [
+      0.059166532465800024,
+      0.12350687763925332,
+      0.01857778937846888
+    ],
+    "time": "2026-12-14T01:37:19+03:00",
+    "mse": 0.04859352111816406,
+    "inside": 0.11832787096500397,
+    "outside": 0.014935211278498173,
+    "sha256": "2915dfb20f742ff82ee383a748f9ae1d1044f0038814a35216f6b408e495b3a6"
+  },
+  "change_x": 0.37090417742729187,
+  "change_base": 0.014106767252087593,
+  "reload_max": 0.0,
+  "train_seconds": 521.2487698942423,
+  "peak_gib": 20.2687029838562,
+  "unet_sha256": "6470840731e98cc16713ddf3ac7ee458c9fdbcb881a98c6727cd4a938f227d3f",
+  "precision": "BF16/FP32 LoRA",
+  "data": {
+    "train": {
+      "sha256": "431b0da3b0d23457e5afa822c2928cb8f032c207f286225b0fe91241a9c399aa",
+      "n": 3072,
+      "source": "8842292e4d1d3ec8fc95aedf519c12efdab1931442ce1ea106760d3f63112f4a"
+    },
+    "validation": {
+      "sha256": "0bad68878f7c7a8c4f2572a6d66229828efb79da94b0cd4ab9b5f73b29254784",
+      "n": 42,
+      "source": "8b2eabbd5079bf28a4ea3080cbd70775f5a0811a2262944d4cf4bba2bc20f25e"
+    }
+  },
+  "size": 768,
+  "target": [
+    "attn2.to_q",
+    "attn2.to_k",
+    "attn2.to_v",
+    "attn2.to_out.0"
+  ],
+  "torch": "2.5.1+cu124"
+}

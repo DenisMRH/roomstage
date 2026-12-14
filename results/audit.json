@@ -1,0 +1,61 @@
+{
+  "shards": [
+    {
+      "part": 0,
+      "exit": 2,
+      "exit_hash": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "console": "18acc3925bca381414b86cd3eaf1a91bf65095a4b82ab9e660eff5b04f18405b",
+      "records": "2669e514e7da65d4e335713a7bb7d2486326816bd0eb6dfffd48bb1afbb1146c",
+      "images": 600,
+      "raw": 600,
+      "mask_pairs": 25,
+      "abstains": 0,
+      "seconds": 2280.382410351187,
+      "verified": true
+    },
+    {
+      "part": 1,
+      "exit": 2,
+      "exit_hash": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "console": "d60786dc0c5c32970455ab206a2202d5f652faaf9951cd14819542c6fdaf2262",
+      "records": "19f592d9415a95a649b2b9ddacdb987009a805d033bf4fbbbf24f3a1ae45c71b",
+      "images": 600,
+      "raw": 600,
+      "mask_pairs": 25,
+      "abstains": 0,
+      "seconds": 2295.307240497321,
+      "verified": true
+    },
+    {
+      "part": 2,
+      "exit": 2,
+      "exit_hash": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "console": "8e035807c146f193460be69c90440fbd2e4fca59ab2cecc66e8cc888ddce51e7",
+      "records": "63266e5e0e7defc29732aa04e2d2fe4db82f5abf82b8c7372c9d5270e6b263df",
+      "images": 600,
+      "raw": 600,
+      "mask_pairs": 25,
+      "abstains": 24,
+      "seconds": 2194.0997217409313,
+      "verified": true
+    },
+    {
+      "part": 3,
+      "exit": 2,
+      "exit_hash": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "console": "83697d32e22832e283787c9d9af57b922b5f52210f1c0aa94439f34430d0dcd2",
+      "records": "dd7919de31c5613580b3c7a540701406e3305b976d028ee065280d6db6f4114a",
+      "images": 600,
+      "raw": 600,
+      "mask_pairs": 25,
+      "abstains": 24,
+      "seconds": 2179.4297972880304,
+      "verified": true
+    }
+  ],
+  "code": "054ac1b7f757cdc1330a2e26113dc0834b80e670a759707871a5c40c7c89cce9",
+  "status": "verified",
+  "confirmed": "2026-12-14T02:26:48+03:00",
+  "note": "При добавлении команды проверки был изменён выполняемый shell-сценарий. После записи полного результата все четыре оболочки завершились с кодом 2. Отдельный процесс повторно проверил изображения. Исходные коды сохранены.",
+  "checks": "Для каждого X сверены ключи шести режимов и четырёх seed, модель, конфигурация, хеши входов, масок и выходов, декодирование 4800 PNG и точное восстановление каждого итогового кадра из X, маски и сырого предсказания."
+}

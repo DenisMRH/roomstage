@@ -1,0 +1,129 @@
+{
+  "archives": [
+    {
+      "path": "3D-FRONT-texture.zip",
+      "sha256": "0ac966492630311f75e02753dd5ab502fd1aed17a681d849a54c5af9c561915f",
+      "size": 1835183024
+    },
+    {
+      "path": "3D-FRONT.zip",
+      "sha256": "56513b1d5b2ef9f91805ac1f6b15672eadfda6d1ac5d572636df600b475af6a8",
+      "size": 2100136523
+    },
+    {
+      "path": "3D-FUTURE-model-part1.zip",
+      "sha256": "316dc444d574c195d0b0d4d788d01efc9bc4d54121ca3d406a8d6b181fa42512",
+      "size": 7536302490
+    },
+    {
+      "path": "3D-FUTURE-model-part2.zip",
+      "sha256": "59ec7f9f8fa40abb3d722d718850f13f8bc19a877f7fe2e17e78c03e8caed42e",
+      "size": 7684000371
+    },
+    {
+      "path": "3D-FUTURE-model-part3.zip",
+      "sha256": "10ff0cdf3ba79e506e9911b92d3dfa5db563e1946689c26e88822cb8d95851af",
+      "size": 7511049394
+    },
+    {
+      "path": "3D-FUTURE-model-part4.zip",
+      "sha256": "7fefc3ea3b624f1d48e1bb98a8d4de20816182cd91b643bf5d45c710fbcc0096",
+      "size": 7453957638
+    }
+  ],
+  "recipe": {
+    "train": "8083df5e0f2328edf8a1a740cb15b7312b30f472537844275cd9d6030b041c48",
+    "validation": "cdb258dd58c5d20348ee0ec0f7d558289a8afc64ed77825d4c2ecdd24d9f01b4",
+    "test": "26da937274bc4079ab91142e61b146a70e0d69b436571a06748a148855dca9e9"
+  },
+  "splits": {
+    "train": {
+      "n": 1536,
+      "tasks": {
+        "2": 280,
+        "1": 584,
+        "0": 672
+      },
+      "index": "8842292e4d1d3ec8fc95aedf519c12efdab1931442ce1ea106760d3f63112f4a",
+      "x_index": "9441f7d375ab35ff412bff4e10518874b7d87dd8d5a0b5227017df7ec5373761",
+      "skipped_source": {
+        "render": 49,
+        "cut": 224,
+        "area": 44,
+        "exposure": 28,
+        "ValueError": 6,
+        "coverage": 3
+      }
+    },
+    "calibration": {
+      "n": 48,
+      "tasks": {
+        "0": 21,
+        "1": 21,
+        "2": 6
+      },
+      "index": "ce00d4b6931a22fc6e4c3ac713e1f7a0bdeba34c947d07089cae3a144bde2d73",
+      "x_index": "6817e6cce4596aca53cf11b801466da799b1052f083e3de7890307c9af5eac02",
+      "skipped_source": {
+        "cut": 25,
+        "exposure": 3,
+        "render": 6,
+        "area": 5,
+        "ValueError": 2
+      }
+    },
+    "validation": {
+      "n": 42,
+      "tasks": {
+        "0": 22,
+        "2": 9,
+        "1": 11
+      },
+      "index": "8b2eabbd5079bf28a4ea3080cbd70775f5a0811a2262944d4cf4bba2bc20f25e",
+      "x_index": "cd0aa84dad95be6f1be558af61edda01778743a5017df7111c44f1b59b17c38d",
+      "skipped_source": {
+        "cut": 25,
+        "exposure": 3,
+        "render": 6,
+        "area": 5,
+        "ValueError": 2
+      }
+    },
+    "tune": {
+      "n": 30,
+      "tasks": {
+        "2": 9,
+        "0": 13,
+        "1": 8
+      },
+      "index": "7438648820d928a35828b0f77242c65d26c30cddfdb9dd3ba55e4fd21c048f6b",
+      "x_index": "bd254fd22eec4f53a0c653bf971b1ed39572e4c61f41930ab03d158e993356b0",
+      "skipped_source": {
+        "cut": 25,
+        "exposure": 3,
+        "render": 6,
+        "area": 5,
+        "ValueError": 2
+      }
+    },
+    "test": {
+      "n": 100,
+      "tasks": {
+        "0": 48,
+        "1": 34,
+        "2": 18
+      },
+      "index": "55167101b533215cfa0b3d0e73fde23cec8857ccbca3b022bb708838aefc4a0b",
+      "x_index": "de9e1b94fe2978405d728d09ab8ac18ec3a6d52aa7b7b2ce3b7e340b4acbf672",
+      "skipped_source": {
+        "area": 1,
+        "cut": 12,
+        "render": 5
+      }
+    }
+  },
+  "renderer": "a3b9faa4e70996764764f16f450ec2a2e4432aacb94b3332a82ab12def31376d",
+  "unique_rgb": 3512,
+  "apartments": 1756,
+  "disjoint": true
+}

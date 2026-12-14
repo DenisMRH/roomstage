@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Оценка интерьеров</title>
+<style>
+body{max-width:1500px;margin:20px auto;padding:0 15px;font:16px/1.4 system-ui,sans-serif;background:#f6f3ed;color:#182e32}header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}h1{letter-spacing:-.04em;margin:0 auto 0 0}button,select{background:white;border:1px solid #bfd1ce;color:inherit;border-radius:7px;padding:7px 9px;font:inherit}button{cursor:pointer}#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}article{background:white;padding:9px;border-radius:12px}img{width:100%;object-fit:contain;max-height:32vh;cursor:zoom-in}label{display:flex;justify-content:space-between;align-items:center;margin:3px 0;font-size:14px}#save{background:#085648;color:white}small{color:#556868}dialog img{height:80vmin;max-height:80vmin}dialog{border:0;border-radius:14px}dialog::backdrop{background:#12262bee}@media(max-width:950px){#cards{grid-template-columns:1fr 1fr}}@media(max-width:580px){#cards{grid-template-columns:1fr}}
+</style>
+<header><h1>Оценка мебели</h1><span id="current"></span><button id="prev">←</button><button id="next">→</button><button id="save">Экспорт CSV</button></header>
+<p>Сравните варианты с исходником. Оцените реалистичность от 1 до 5, где 1 означает явные искажения, а 5 соответствует фотографии. Отдельно проверьте наличие нужной мебели, видимые ошибки масштаба и свободный проход. Нажатие на картинку увеличит её.</p>
+<div id="cards"></div><nav><label>Лучший вариант <select id="best"></select></label><span id="state"></span></nav>
+<small>Эта страница работает локально. Сохраните ответы кнопкой экспорта перед закрытием. В файле нет личных данных. Исходные сцены созданы по 3D-FRONT и 3D-FUTURE.</small>
+<dialog id="zoom"><button id="close">Закрыть</button><img id="big" alt="Увеличенный кадр"></dialog>
+<script>
+const tasks=/*TASKS*/,fields=['Реалистичность','Нужный предмет есть','Ошибка масштаба','Проход свободен'],answers=tasks.map(()=>Array.from({length:5},()=>['','','',''])),choices=tasks.map(()=>''),names=['Диван','Кровать','Обеденный стол'];
+let n=0;const $=id=>document.getElementById(id);
+for(const c of ['','1','2','3','4','5','none'])$('best').add(new Option(c==='none'?'Ни один':c||'Выберите',c));
+function status(){$('state').textContent='Полных оценок '+answers.flat().filter(row=>row.every(Boolean)).length+' из '+5*tasks.length}
+function show(){ $('cards').replaceChildren();$('current').textContent=names[tasks[n]]+' · '+(n+1)+' / '+tasks.length;
+for(let j=0;j<=5;j++){const card=document.createElement('article'),im=new Image(),b=document.createElement('b');im.src=n+'_'+j+'.jpg';im.alt=b.textContent=j?'Вариант '+j:'Исходник';im.onclick=()=>{$('big').src=im.src;$('zoom').showModal()};card.append(b,im);
+if(j)fields.forEach((f,i)=>{const label=document.createElement('label'),sel=document.createElement('select');label.textContent=f;for(const s of i?['','Да','Нет','Неясно']:['','1','2','3','4','5'])sel.add(new Option(s||'Выберите',s));sel.value=answers[n][j-1][i];sel.onchange=()=>{answers[n][j-1][i]=sel.value;status()};label.append(sel);card.append(label)});$('cards').append(card)}
+$('best').value=choices[n];status()}
+$('prev').onclick=()=>{n=(n+tasks.length-1)%tasks.length;show()};$('next').onclick=()=>{n=(n+1)%tasks.length;show()};$('close').onclick=()=>$('zoom').close();$('best').onchange=()=>choices[n]=$('best').value;
+$('save').onclick=()=>{const lines=['room,position,realism,furniture,scale_error,passage,best'];answers.forEach((rs,i)=>rs.forEach((a,j)=>lines.push([i,j+1,...a,choices[i]].join(','))));const b=document.createElement('a');b.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/csv;charset=utf-8'}));b.download='ratings.csv';b.click();setTimeout(()=>URL.revokeObjectURL(b.href),1500)};show();
+</script></html>

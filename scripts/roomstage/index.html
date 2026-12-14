@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RoomStage · Виртуальная меблировка</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/studio.css" />
+    <script src="/studio.js" defer></script>
+  </head>
+  <body>
+    <svg hidden xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="upload" viewBox="0 0 24 24">
+        <path d="M12 16V3m-5 5 5-5 5 5M3 15v4q0 2 2 2h14q2 0 2-2v-4" />
+      </symbol>
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 3v13m-5-5 5 5 5-5M3 16v3q0 2 2 2h14q2 0 2-2v-3" />
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4" /></symbol>
+      <symbol id="history" viewBox="0 0 24 24">
+        <path d="M3 4v6h6M3.4 9a9 9 0 1 1 .5 7M12 7v5l3 2" />
+      </symbol>
+      <symbol id="info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.25" />
+        <path d="M12 16v-5m0-3.5V7" />
+      </symbol>
+      <symbol id="sofa" viewBox="0 0 24 24">
+        <path
+          d="M5 10V7q0-2 3-2h8q3 0 3 2v3M6 14h12v-2a2 2 0 0 1 4 0v4q0 2-2 2H4q-2 0-2-2v-4a2 2 0 0 1 4 0v2ZM5 18v2m14-2v2M12 5v9"
+        />
+      </symbol>
+      <symbol id="bed" viewBox="0 0 24 24">
+        <path
+          d="M4 13V6q0-2 2-2h12q2 0 2 2v7M2 18v-3q0-3 3-3h14q3 0 3 3v3ZM7 12V9h4v3m2 0V9h4v3M3 18v2m18-2v2"
+        />
+      </symbol>
+      <symbol id="table" viewBox="0 0 24 24">
+        <path d="M8 10h8m-4 0v9m-3 0h6M2 6l1 9h5v4m-5-4-1 4m20-13-1 9h-5v4m5-4 1 4" />
+      </symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M3 5v6h6M3.5 10a9 9 0 1 1 2 8" /></symbol>
+      <symbol id="dice" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="4" />
+        <path stroke-width="3" d="M8 8h.01m4 4h.01m4 4h.01" />
+      </symbol>
+      <symbol id="spark" viewBox="0 0 24 24">
+        <path d="M10 3q.7 8.3 8 9-7.3.7-8 9-.7-8.3-8-9 7.3-.7 8-9ZM19 2v6m-3-3h6m-3 12v4m-2-2h4" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+      <symbol id="slider" viewBox="0 0 24 24"><path d="m9 8-4 4 4 4m6-8 4 4-4 4" /></symbol>
+    </svg>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <path d="m2 9 16-8 16 8v19l-7 4V13l-9-4-9 4v10l9 4v8L2 28Z" fill="currentColor" />
+            <path d="m13 15 5-2.4 5 2.4v17l-5-2.5V18l-5 2.4Z" fill="currentColor" /></svg
+          >RoomStage
+        </div>
+        <nav>
+          <button id="past" class="link">
+            <svg><use href="#history" /></svg>История
+          </button>
+          <button id="help" class="link" aria-label="Как пользоваться">
+            <svg><use href="#info" /></svg><span>Как это работает</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <h1>Виртуальная меблировка</h1>
+        <button id="choose" class="outline">
+          <svg><use href="#upload" /></svg>Загрузить фото
+        </button>
+        <input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+      </div>
+      <div class="layout">
+        <section aria-label="Сравнение" class="gallery">
+          <div class="viewer" id="viewer">
+            <div class="image demo" id="canvas">
+              <img id="before" alt="Исходная комната" src="/example/X" draggable="false" />
+              <img id="after" alt="Комната с мебелью" src="/example/A0" draggable="false" />
+              <div id="divider">
+                <i
+                  ><svg><use href="#slider" /></svg
+                ></i>
+              </div>
+              <input
+                id="slide"
+                type="range"
+                aria-label="Сравнить до и после"
+                min="0"
+                max="100"
+                value="38"
+              />
+              <span id="leftTag" class="tag">До</span><span id="rightTag" class="tag">После</span>
+              <button class="glass" id="zoom" aria-label="На весь экран" title="На весь экран">
+                <svg><use href="#expand" /></svg>
+              </button>
+              <div class="drop">Отпустите фото здесь</div>
+            </div>
+            <div class="figureline">
+              <div class="caption"><span id="source">Пример</span><b id="current">Без LoRA</b></div>
+              <a id="save" class="link" href="/example/A0" download="RoomStage-A0.png"
+                ><svg><use href="#download" /></svg>Скачать</a
+              >
+            </div>
+            <div class="thumbs" id="variants" aria-label="Варианты меблировки"></div>
+          </div>
+          <div class="tips" id="hint">
+            Перетащите фото на изображение или нажмите «Загрузить фото». JPEG, PNG, WebP до 15 МБ.
+          </div>
+        </section>
+        <form id="settings">
+          <fieldset id="inputs">
+            <fieldset class="group">
+              <legend>Назначение комнаты</legend>
+              <div class="rooms">
+                <label
+                  ><input type="radio" name="task" value="0" checked /><svg><use href="#sofa" /></svg
+                  >Гостиная</label
+                >
+                <label
+                  ><input type="radio" name="task" value="1" /><svg><use href="#bed" /></svg>Спальня</label
+                >
+                <label
+                  ><input type="radio" name="task" value="2" /><svg><use href="#table" /></svg
+                  >Столовая</label
+                >
+              </div>
+            </fieldset>
+            <div class="group">
+              <div class="row">
+                <label for="prompt">Промпт</label
+                ><button type="button" id="resetPrompt" class="link">
+                  <svg><use href="#reset" /></svg>Шаблон
+                </button>
+              </div>
+              <textarea
+                id="prompt"
+                required
+                rows="4"
+                maxlength="600"
+                spellcheck="false"
+                placeholder="Опишите мебель, материалы и стиль на английском"
+              ></textarea>
+              <div id="styles" role="group" aria-label="Добавить стиль в промпт"></div>
+              <div class="note">Лучше писать на английском. Автоперевода нет.</div>
+            </div>
+            <fieldset class="group">
+              <div class="row">
+                <strong id="modelLabel">Режимы генерации</strong
+                ><button type="button" class="link" id="all">Снять все</button>
+              </div>
+              <div id="modes" role="group" aria-labelledby="modelLabel"></div>
+            </fieldset>
+            <div class="seed row">
+              <label for="seed">Seed <small>для всех режимов</small></label>
+              <div class="number">
+                <input
+                  id="seed"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="10"
+                  required
+                  pattern="[0-9]{1,10}"
+                  value="815565843"
+                  aria-label="Общий seed"
+                />
+                <button type="button" id="random" title="Случайный seed" aria-label="Случайный seed">
+                  <svg><use href="#dice" /></svg>
+                </button>
+              </div>
+            </div>
+          </fieldset>
+          <button class="primary" id="go" type="submit">
+            <svg><use href="#spark" /></svg><span>Сгенерировать 5 вариантов</span>
+          </button>
+          <div id="progress" hidden><div></div></div>
+          <div id="notice" role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </main>
+    <dialog id="dialog">
+      <div class="row">
+        <h2></h2>
+        <button id="dismiss" aria-label="Закрыть">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <template id="guide">
+      <p>
+        Загрузите фотографию пустой комнаты или попробуйте генерацию на примере гостиной из 3D-FRONT. На
+        фото должны быть видны пол и свободная стена.
+      </p>
+      <p>
+        Назначение комнаты задаёт область для дивана, кровати или стола. В промпте опишите предмет, цвет и
+        стиль. Свой текст заменяет шаблон целиком. Кнопка «Шаблон» вернёт описание для выбранной комнаты.
+      </p>
+      <p>
+        У всех вариантов одинаковые фото, маска, промпт и начальный шум. Поменяйте seed, чтобы получить
+        новую расстановку внутри той же области.
+      </p>
+      <p>
+        В A0 работает базовая SDXL, в A подключается обученная LoRA. Сравните их с B (глубина),
+        C (контуры) и D (обе карты). Выберите миниатюру и двигайте ползунок.
+      </p>
+      <p>
+        Готовый пример можно посмотреть без видеокарты. Для новых изображений нужны NVIDIA GPU и
+        базовые модели из README. Студия хранит фото без метаданных, текст и результаты в
+        <code>work/studio</code> на компьютере, где запущен сервер. История показывает последние 30 запусков.
+      </p>
+      <p>Визуализация не гарантирует точные размеры мебели или свободный проход.</p>
+    </template>
+  </body>
+</html>

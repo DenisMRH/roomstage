@@ -1,0 +1,43 @@
+{
+  "train": {
+    "index_match": true,
+    "x_input_match": true,
+    "rows": 1536,
+    "same_ids": 1536,
+    "sha_matches": 12288
+  },
+  "calibration": {
+    "index_match": true,
+    "x_input_match": true,
+    "rows": 48,
+    "same_ids": 48,
+    "sha_matches": 384
+  },
+  "validation": {
+    "index_match": true,
+    "x_input_match": true,
+    "rows": 42,
+    "same_ids": 42,
+    "sha_matches": 336
+  },
+  "tune": {
+    "index_match": true,
+    "x_input_match": true,
+    "rows": 30,
+    "same_ids": 30,
+    "sha_matches": 240
+  },
+  "test": {
+    "index_match": true,
+    "x_input_match": true,
+    "rows": 100,
+    "same_ids": 100,
+    "sha_matches": 800
+  },
+  "maps": {
+    "train": true,
+    "validation": true,
+    "test": true
+  },
+  "weights": 38
+}

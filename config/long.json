@@ -1,0 +1,11 @@
+{
+  "seed": 20261214,
+  "batch": 128,
+  "lr": 0.0015,
+  "epochs": 24,
+  "warp": false,
+  "test": false,
+  "deadline_s": 600,
+  "index": "a97eeeb06b52a2ea651323f91cb2a7cbce72a57e86fdb28c42ea0414f4df22fa",
+  "selection": "Максимум IoU на validation. При равенстве раньше. Сравнить с эпохой 9 исходного запуска."
+}

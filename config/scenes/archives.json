@@ -1,0 +1,32 @@
+[
+  {
+    "path": "3D-FRONT-texture.zip",
+    "sha256": "0ac966492630311f75e02753dd5ab502fd1aed17a681d849a54c5af9c561915f",
+    "size": 1835183024
+  },
+  {
+    "path": "3D-FRONT.zip",
+    "sha256": "56513b1d5b2ef9f91805ac1f6b15672eadfda6d1ac5d572636df600b475af6a8",
+    "size": 2100136523
+  },
+  {
+    "path": "3D-FUTURE-model-part1.zip",
+    "sha256": "316dc444d574c195d0b0d4d788d01efc9bc4d54121ca3d406a8d6b181fa42512",
+    "size": 7536302490
+  },
+  {
+    "path": "3D-FUTURE-model-part2.zip",
+    "sha256": "59ec7f9f8fa40abb3d722d718850f13f8bc19a877f7fe2e17e78c03e8caed42e",
+    "size": 7684000371
+  },
+  {
+    "path": "3D-FUTURE-model-part3.zip",
+    "sha256": "10ff0cdf3ba79e506e9911b92d3dfa5db563e1946689c26e88822cb8d95851af",
+    "size": 7511049394
+  },
+  {
+    "path": "3D-FUTURE-model-part4.zip",
+    "sha256": "7fefc3ea3b624f1d48e1bb98a8d4de20816182cd91b643bf5d45c710fbcc0096",
+    "size": 7453957638
+  }
+]

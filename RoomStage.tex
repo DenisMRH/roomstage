@@ -1,0 +1,241 @@
+% !TeX program = pdflatex
+\documentclass[a4paper,10pt,twocolumn]{article}
+\ifdefined\pdfinfoomitdate
+  \pdfinfoomitdate=1
+  \pdftrailerid{}
+  \pdfsuppressptexinfo=15
+\fi
+\usepackage[utf8]{inputenc}
+\usepackage[T1,T2A]{fontenc}
+\usepackage[english,russian]{babel}
+\usepackage{tempora,PTMono}
+\usepackage{amsmath,newtxmath}
+\usepackage[textwidth=6.875in,textheight=8.875in,top=1.414in,
+            columnsep=0.3125in,footskip=24bp]{geometry}
+\usepackage{microtype,graphicx,booktabs,array,enumitem,titlesec,caption}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{235887}
+\definecolor{accent}{HTML}{C55A10}
+\usepackage[unicode,colorlinks,allcolors=link,bookmarksnumbered]{hyperref}
+\newcommand{\Akhrameev}{Ахрамеев Денис Викторович}
+\newcommand{\Rubekin}{Рубекин Егор Андреевич}
+\newcommand{\Bondarenko}{Бондаренко Алексей Максимович}
+\newcommand{\Kashirskiy}{Каширский Марк Эдуардович}
+\hypersetup{pdftitle={RoomStage. Генерация интерьеров с сохранением планировки},
+  pdfauthor={\Akhrameev, \Rubekin, \Bondarenko, \Kashirskiy},
+  pdflang={ru-RU},pdfdisplaydoctitle}
+\graphicspath{{gallery/images/}}
+
+\newcommand{\Person}[2]{%
+  \begin{minipage}[t]{.46\textwidth}\centering
+    {\large #1\par Группа 6\par}
+    \vspace{1pt}{\small\href{mailto:#2}{\textcolor{black}{\nolinkurl{#2}}}\par}
+  \end{minipage}}
+\newcommand{\Authors}{%
+  \Person{\Akhrameev}{dvakhrameev@edu.hse.ru}%
+  \Person{\Rubekin}{earubekin@edu.hse.ru}\par
+  \vspace{8bp}
+  \Person{\Bondarenko}{ambondarenko@edu.hse.ru}%
+  \Person{\Kashirskiy}{marmaloidox1248@yandex.ru}\par}
+\newcommand{\Contributions}{%
+  Денис Ахрамеев & Обучение LoRA для SDXL, сравнение функций потерь (разд.~\ref{sec:lora}).\\\addlinespace[3pt]
+  Егор Рубекин & Сборка пар 3D-FRONT, проверка геометрии и разбиений (разд.~\ref{sec:data}).\\\addlinespace[3pt]
+  Алексей Бондаренко & Обучение U-Net, генерация масок и настройка ControlNet (разд.~\ref{sec:placement} и~\ref{sec:protocol}).\\\addlinespace[3pt]
+  Марк Каширский & Метрики границ и глубины, оценка габаритов, бутстрэп (разд.~\ref{sec:experiments}).\\
+}
+\newcommand{\ProjectTitle}{RoomStage. Генерация интерьеров с сохранением планировки}
+\newcommand{\TitleBlock}{%
+  \begin{minipage}[t][158bp][t]{\textwidth}\centering
+  \vspace*{9bp}
+  {\Large\bfseries\href{https://github.com/DenisMRH/roomstage}{\textcolor{black}{\ProjectTitle}}\par}
+  \vspace{3bp}
+  Проектная работа по курсу «Генеративные модели компьютерного зрения», 2026/27\par
+  \vspace{13bp}
+  \Authors
+  \end{minipage}}
+\titleformat{\section}{\large\bfseries}{\thesection.}{.33em}{}
+\titleformat{\subsection}{\normalsize\fontsize{11}{13}\selectfont\bfseries}
+    {\thesubsection.}{.33em}{}
+\titlespacing*{\section}{0pt}{11pt plus 2pt minus 1pt}{6pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 1pt minus 1pt}{4pt}
+\setlength{\parindent}{12pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlist[itemize]{leftmargin=1em,label=\textbullet,labelsep=.4em,
+                   itemsep=0pt,parsep=0pt,topsep=3pt}
+\captionsetup{font=small,labelfont=normalfont,labelsep=period,skip=6pt,hypcap=false}
+\addto\captionsrussian{\renewcommand{\refname}{Список литературы}%
+  \renewcommand{\figurename}{Рис.}}
+\newcommand{\Fone}{\ensuremath{F_1}}
+\newcommand{\AZero}{\ensuremath{\mathrm{A}_0}}
+\newcommand{\pp}{п.\,п.}
+\newcommand{\paper}[2]{\href{https://arxiv.org/abs/#1}{\textcolor{black}{#2}}}
+\newcommand{\Room}[3]{\includegraphics[width=#3]{#1_0_#2.jpg}}
+\newcommand{\BeginBlock}{\par\noindent\begin{minipage}{\linewidth}\centering\small}
+\newcommand{\EndBlock}{\end{minipage}\par}
+\raggedbottom
+\begin{document}
+\twocolumn[\TitleBlock]
+
+\begin{center}\large\bfseries Аннотация\end{center}
+\noindent\textit{Генератор может добавить в комнату диван, но при этом сдвинуть окно. Мы обучили модель выбирать место для мебели и адаптировали SDXL для заполнения этой области. На рендерах 100 квартир сочетание глубины и контуров улучшило сохранность границ, но алгоритм распознавал мебель на 15~\pp{} реже, чем без карт. Лучший результат дала одна карта глубины. В 57\% попыток удалось и добавить мебель, и сохранить планировку по всем критериям.}
+
+\section{Введение}
+Покупателю важно увидеть, как диван встанет у окна. Если генератор расширит комнату, такая иллюстрация введёт в заблуждение. Но и точное повторение всех линий исходного кадра нежелательно. Спинка дивана должна закрыть часть стыка пола и стены.
+
+По снимку $X$ и заданию $c$ получаем изображение $\widehat Y$ с диваном, кроватью или обеденным столом. Одной комнате могут соответствовать несколько удачных расстановок. В этой работе мы
+\begin{itemize}
+  \item построили пары рендеров из одной точки и обучили модель выбирать место для мебели,
+  \item разделили эффекты дообучения и двух карт,
+  \item проверили точность оценки размеров на предметах с известной геометрией.
+\end{itemize}
+
+\section{Связанные работы}
+\textbf{Локальное редактирование.} SDXL~\cite{sdxl} восстанавливает изображение в латентном пространстве. В версии для заполнения пропусков маска задаёт область правки. Мы предсказываем её по пустой комнате. В редакторе обучаем только низкоранговые матрицы LoRA~\cite{lora} в слоях внимания.
+
+\medskip
+\noindent\textbf{Управление геометрией.} ControlNet~\cite{control} позволяет задать структуру кадра дополнительной картой. В нашей задаче карта описывает пустую комнату, поэтому мы проверяем, не мешает ли она появлению мебели.
+
+\newpage
+\BeginBlock
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Часть & Всего & Диван & Кровать & Стол \\
+\midrule
+Обучение       & 1\,536 & 672 & 584 & 280 \\
+Калибровка     & 48     & 21  & 21  & 6 \\
+Выбор LoRA     & 42     & 22  & 11  & 9 \\
+Выбор карт     & 30     & 13  & 8   & 9 \\
+Тест           & 100    & 48  & 34  & 18 \\
+\bottomrule
+\end{tabular*}
+\captionof{table}{Число квартир по заданию. На каждую квартиру приходится одна пара изображений размером $512\times512$.}
+\label{tab:data}
+\EndBlock
+
+\section{Данные}\label{sec:data}
+Из сцен 3D-FRONT~\cite{front} и объектов 3D-FUTURE~\cite{future} собрали 1\,756 пар рендеров (табл.~\ref{tab:data}). Для пустой комнаты $X$ и меблированной $Y$ фиксировали камеру, отделку и свет. Исключили сильно обрезанные предметы и кадры с плохой экспозицией. Выборки разделили по квартирам.
+
+Для обучения планировщика взяли 30\,000 проекций из 5\,511 квартир. Проекции тестовых комнат ранее использовали лишь для его оценки.
+
+\section{Методы}
+\subsection{Выбор места}\label{sec:placement}
+По разметке комнаты, координатам и типу предмета U-Net предсказывает вероятности размещения группы мебели и основного предмета. Складываем карты с весами 0,75 и 0,25. Для маски $M$ берём связную область с наибольшей суммой значений и исключаем проёмы.
+
+\subsection{Обучение редактора}\label{sec:lora}
+SDXL Inpainting предсказывает шум, добавленный к латентному коду цели. Чтобы небольшие предметы сильнее влияли на обучение, усредняем квадрат ошибки $e$ отдельно внутри маски $M$ и на фоне.
+\begin{equation}
+  \mathcal L = \langle e\rangle_M + 0{,}1\,\langle e\rangle_{1-M}.
+  \label{eq:loss}
+\end{equation}
+Сравниваем~\eqref{eq:loss} со средней ошибкой по всему кадру. Оба адаптера LoRA ранга~8 обучаем на тех же парах, чередуя исходные кадры с их отражениями.
+
+\newpage
+\noindent\begin{minipage}{\linewidth}
+\hrule height .45pt\vspace{2pt}
+\textbf{Алгоритм 1} Расстановка мебели в одной комнате\par
+\vspace{2pt}\hrule height .35pt\vspace{3pt}
+\textbf{Вход} $X$, задание $c$, шум $z$, режим управления.\par
+\begin{enumerate}[label=\arabic*:,leftmargin=1.5em,topsep=1pt,itemsep=0pt,parsep=0pt]
+\item Построить маску $M$ по $X$ и $c$.
+\item Если нет опоры на полу, вернуть $X$ как отказ.
+\item Получить из $X$ карты для выбранного режима.
+\item Заполнить $M$ с помощью SDXL, начиная с $z$.
+\item Вернуть фон из $X$ и смягчить край маски.
+\end{enumerate}
+\vspace{2pt}\hrule height .45pt
+\end{minipage}
+
+\section{Эксперименты}\label{sec:experiments}
+\subsection{Детали реализации}
+Каждую LoRA обучали в PyTorch на A100 четыре эпохи по 192 шага при $768\times768$. Использовали AdamW, максимальный шаг $5\cdot10^{-5}$ и эффективный батч~8. На валидации ни один вариант не достиг $F_1=0{,}85$. По резервному правилу выбрали LoRA с локальной ошибкой. Она дала больше всего обнаружений (40 из 42).
+
+\subsection{Метрики и протокол оценки}\label{sec:protocol}
+На 100 квартирах сравнили пять режимов. Для каждого из четырёх повторов брали одинаковые шум, текст и маску во всех режимах. К исходной SDXL (\AZero) добавили LoRA (A), затем отдельно глубину (B), контуры Canny (C) или обе карты (D) через ControlNet.
+
+Засчитываем предмет, если Mask2Former~\cite{mask} отнёс к нему изменённые пиксели площадью от 2\% кадра. Исключаем мебель с запасом 6 пикселей. Требуем, чтобы осталось от 30\% кадра, макро-$F_1$ границ был не ниже 0,85 при допуске 5 пикселей, а средняя относительная ошибка глубины AbsRel не превышала 0,10. Для управления используем Depth Anything V2~\cite{depth}, для оценки глубины~--- ZoeDepth~\cite{zoe}.
+
+\medskip
+\BeginBlock
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Режим & Предмет $\uparrow$ & $F_1\uparrow$ & AbsRel $\downarrow$ & Успех $\uparrow$ \\
+\midrule
+\AZero & 90,75\% & 0,812 & 0,0693 & 46,00\% \\
+A & \textbf{94,25\%} & 0,824 & 0,0680 & 48,75\% \\
+B & 90,25\% & 0,860 & 0,0666 & \textbf{57,00\%} \\
+C & 92,50\% & 0,844 & 0,0675 & 53,00\% \\
+D & 79,25\% & \textbf{0,876} & \textbf{0,0656} & 54,50\% \\
+\bottomrule
+\end{tabular*}
+\captionof{table}{По 400 попыток на режим. «Предмет» означает обнаружение нужной мебели, «Успех» учитывает также границы, глубину и видимость фона.}
+\label{tab:test}
+\EndBlock
+
+\medskip
+\BeginBlock
+\Room{d5d259c9}{X}{.327\linewidth}\hfill
+\Room{d5d259c9}{A}{.327\linewidth}\hfill
+\Room{d5d259c9}{D}{.327\linewidth}
+\captionof{figure}{Пустая гостиная и результаты A и D при одном и том же шуме. В D сиденье сливается с ковром, хотя \Fone{} границ вырос с 0,36 до 0,57.}
+\label{fig:carpet}
+\EndBlock
+
+\newpage
+\begingroup
+\ifx\Contributions\empty\else
+  \small
+  \titlespacing*{\section}{0pt}{8pt}{4pt}
+  \titlespacing*{\subsection}{0pt}{6pt}{3pt}
+\fi
+\subsection{Результаты}
+При переходе от A к D \Fone{} вырос на 0,0512, а AbsRel снизилась на 0,0024 (табл.~\ref{tab:test}). Число обнаружений упало с 377 до 317 из 400. Потеря составила 15~\pp{} (95\%-й интервал от 10,50 до 19,75~\pp) при допуске 5~\pp
+
+Парные разности усредняли по четырём повторам, затем 5\,000 раз выбирали по 100 квартир с возвращением. Восемь отказов в каждом режиме засчитали как неудачи.
+
+\subsection{Абляции}
+LoRA повысила долю обнаружений на 3,5~\pp{} относительно \AZero. Контуры улучшили \Fone{} на 0,020 относительно A. С глубиной все проверки прошли 228 вариантов против 195 у A. Прирост составил 8,25~\pp{} (95\%-й интервал от 4,0 до 12,5~\pp).
+
+\subsection{Обсуждение}
+Рост \Fone{} не исключает искажений мебели (рис.~\ref{fig:carpet}). В 44 из 48 сцен сопоставили предмет с эталоном. Медианная относительная ошибка длины составила 10,9\%. По видимой части предмета нельзя судить о ширине прохода.
+
+\section{Заключение}
+Одна карта глубины дала 57\% успешных попыток. С двумя картами границы точнее, но потеря по меблировке выше допуска. Нужна слепая оценка реализма на фотографиях.
+
+\section*{Благодарности}
+Благодарим авторов 3D-FRONT и 3D-FUTURE за данные.
+
+\ifx\Contributions\empty\else
+\section*{Вклад участников}
+\newlength{\TeamNameWidth}
+\settowidth{\TeamNameWidth}{Алексей Бондаренко}
+\noindent\textit{Предлагаемое распределение задач.}\par\smallskip
+\BeginBlock
+\begin{tabular}{@{}l@{\hspace{8pt}}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-\TeamNameWidth-8pt\relax}@{}}
+\toprule Участник & Вклад \\ \midrule
+\Contributions
+\bottomrule
+\end{tabular}
+\EndBlock
+\fi
+
+\begingroup
+\ifx\Contributions\empty\small\else\footnotesize\fi
+\selectlanguage{english}
+\renewcommand{\refname}{\foreignlanguage{russian}{Список литературы}}
+\begin{thebibliography}{9}
+\ifx\Contributions\empty\setlength{\itemsep}{1.6pt}\else\setlength{\itemsep}{0pt}\fi
+\setlength{\parskip}{0pt}
+\bibitem{sdxl} D. Podell et al. \paper{2307.01952}{SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis}. 2023.
+\bibitem{lora} E. J. Hu et al. \paper{2106.09685}{LoRA: Low-Rank Adaptation of Large Language Models}. 2021.
+\bibitem{control} L. Zhang, A. Rao, M. Agrawala. \paper{2302.05543}{Adding Conditional Control to Text-to-Image Diffusion Models}. \emph{ICCV}, 2023.
+\bibitem{front} H. Fu et al. \paper{2011.09127}{3D-FRONT: 3D Furnished Rooms with layOuts and semaNTics}. \emph{ICCV}, 2021.
+\bibitem{future} H. Fu et al. \paper{2009.09633}{3D-FUTURE: 3D Furniture Shape with TextURE}. 2020.
+\bibitem{mask} B. Cheng et al. \paper{2112.01527}{Masked-attention Mask Transformer for Universal Image Segmentation}. \emph{CVPR}, 2022.
+\bibitem{depth} L. Yang et al. \paper{2406.09414}{Depth Anything V2}. 2024.
+\bibitem{zoe} S. F. Bhat et al. \paper{2302.12288}{ZoeDepth: Zero-shot Transfer by Combining Relative and Metric Depth}. 2023.
+\end{thebibliography}
+\endgroup
+\endgroup
+
+\end{document}

@@ -1,0 +1,40 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>RoomStage · Сравнение комнат</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142f32;background:#f3f1ed;font:15px/1.5 system-ui,sans-serif}main{margin:auto;max-width:1490px;padding:25px 3vw}h1{letter-spacing:-.046em;font-size:clamp(26px,3vw,44px);margin:4px 0 12px}small,.sub{color:#496361}header,nav,aside,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{justify-content:space-between;padding:15px 0}header{font-size:12px;font-weight:700;letter-spacing:.1em;color:#136650;text-transform:uppercase}button,select{font:inherit;color:inherit;background:#fff;border:1px solid #c9d2cf;padding:7px 11px;border-radius:8px;cursor:pointer}button:hover,select:hover{border-color:#136650}button[aria-pressed=true]{background:#104d44;color:#fff}#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}figure{margin:0;overflow:hidden;border:1px solid #d5dfda;background:#fff;border-radius:13px}figure img{width:100%;height:clamp(235px,33vh,450px);object-fit:contain;display:block;background:#e6e5df;cursor:zoom-in}figcaption{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:9px 12px;font-size:13px;flex-wrap:wrap}#grid.pair{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}#grid.pair img{height:min(62vh,620px)}section{border-top:1px solid #cfd8d3;margin-top:20px;padding-top:12px;font-size:14px}.strip{display:flex;overflow-x:auto;gap:6px;margin:12px 0}.strip button{padding:4px;flex:none}.strip img{width:78px;display:block;border-radius:4px}dialog{border:0;border-radius:14px;max-width:96vw;background:#fff}dialog::backdrop{background:#0f282ce8}dialog img{display:block;width:76vmin;height:76vmin;margin:8px auto;object-fit:contain}#tag{font-variant-numeric:tabular-nums}#pair[hidden]{display:none}#navs{font-size:14px}
+@media(max-width:850px){#grid,#grid.pair{grid-template-columns:repeat(2,minmax(0,1fr))}figure img,#grid.pair img{height:auto;aspect-ratio:1}main{padding:14px}}@media(max-width:540px){#grid,#grid.pair{grid-template-columns:1fr}nav{align-items:flex-start}figcaption{font-size:12px}}
+</style><main>
+<header>RoomStage &nbsp; / &nbsp; Группа 6 &nbsp; / &nbsp; 3D-FRONT</header>
+<h1>Одна комната, пять способов её обставить</h1>
+<div class="sub" id="scope"></div>
+<nav><div class="line"><button id="prev" aria-label="Назад">←</button><span id="tag"></span><button id="next" aria-label="Вперёд">→</button><select id="filter" aria-label="Тип мебели"></select></div>
+<div class="line" id="navs"><button id="all">Все</button><button id="training">Эффект LoRA</button><button id="both">Эффект карт</button><button id="short">Фактуры</button><button id="source">До и после</button></div></nav>
+<aside id="pair" hidden><select id="l" aria-label="Левое изображение"></select><select id="r" aria-label="Правое изображение"></select></aside>
+<div id="grid"></div><div class="strip" id="strip"></div>
+<section><b id="note"></b><p id="caption"></p>
+<p>Чем выше F1, тем точнее совпадают видимые границы. У ошибки глубины AbsRel лучше меньшее значение. Галочкой отмечены кадры, где детектор нашёл нужный предмет на изменённых пикселях.</p>
+<small>Стрелки листают кадры. Нажмите на изображение для увеличения. Дополнительный режим S отключает адаптер после первых десяти шагов. Сцены и предметы взяты из 3D-FRONT и 3D-FUTURE (Fu и соавторы). Только для исследований.</small></section>
+<dialog id="zoom"><button id="close">Закрыть</button><img id="large" alt="Увеличенная генерация"></dialog></main>
+<script>
+const db=/*DATA*/;
+const $=id=>document.getElementById(id),modes={X:'Пустая комната',A0:'SDXL до обучения',A:'LoRA без карт',B:'LoRA и глубина',C:'LoRA и контуры',D:'LoRA и обе карты'},tasks=['Диван','Кровать','Обеденный стол'];
+if(db[0].metrics.S)modes.S='LoRA до шага 10';else $('short').hidden=true;
+let rows=db,j=0,pair=null;
+$('scope').textContent=db.length>15?'Все 100 квартир и четыре повтора на каждую.':'Здесь 15 квартир, по пять на каждое задание. Квартиры выбрали по хешу. Везде показан первый повтор.';
+for(const id of ['l','r'])for(const [k,v] of Object.entries(modes))$(id).add(new Option(k+' · '+v,k));
+$('filter').add(new Option('Все комнаты','*'));tasks.forEach((t,i)=>$('filter').add(new Option(t,i)));
+const url=(x,m)=>'images/'+x.key+'_'+m+'.jpg',num=s=>s?Number(s).toFixed(3).replace('.',','):'н/д';
+function paint(){let x=rows[j];$('tag').textContent=(j+1)+' из '+rows.length+' · '+tasks[x.task];$('pair').hidden=!pair;$('grid').className=pair?'pair':'';$('grid').replaceChildren();
+if(pair){$('l').value=pair[0];$('r').value=pair[1]}
+for(const m of pair||Object.keys(modes).slice(0,6)){const f=document.createElement('figure'),cap=document.createElement('figcaption'),im=new Image(),v=x.metrics[m];im.src=url(x,m);im.alt=modes[m];im.tabIndex=0;im.onclick=()=>{$('large').src=im.src;$('zoom').showModal()};im.onkeydown=e=>{if(e.key==='Enter')im.click()};const b=document.createElement('b'),s=document.createElement('span');b.textContent=m+' · '+modes[m];s.textContent=v?(Number(v.abstain)?'Отказ':(Number(v.success)?'✓ ':'')+'F1 '+num(v.f1)+'  ·  AbsRel '+num(v.absrel)):'Вход X';cap.append(b,s);f.append(cap,im);$('grid').append(f)}
+$('note').textContent='Комната '+x.id.slice(0,8)+' · повтор '+(x.repeat+1)+' · seed '+x.seed;
+$('caption').textContent='Для всех пяти результатов совпадают исходник, текст, маска и начальный шум. В A0 адаптер выключен. В режимах A, B, C и D работает один и тот же адаптер.';
+for(const [id,key] of Object.entries({all:'',training:'A0,A',both:'A,D',short:'A,S',source:'X,A'}))$(id).setAttribute('aria-pressed',String((pair||[]).join(',')===key));
+for(const [i,b] of [...$('strip').children].entries())b.setAttribute('aria-pressed',String(i===j));$('strip').children[j].scrollIntoView({block:'nearest',inline:'nearest'});history.replaceState(null,'','#'+x.key)}
+function init(k){rows=db.filter(x=>$('filter').value==='*'||x.task===Number($('filter').value));j=Math.max(0,rows.findIndex(x=>x.key===k));$('strip').replaceChildren();rows.forEach((x,i)=>{const b=document.createElement('button'),im=new Image();im.src=url(x,'A');im.loading='lazy';im.alt=x.key;b.onclick=()=>{j=i;paint()};b.append(im);$('strip').append(b)});paint()}
+function move(d){j=(j+d+rows.length)%rows.length;paint()}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('filter').onchange=()=>init('');$('close').onclick=()=>$('zoom').close();
+for(const [id,p] of Object.entries({all:null,training:['A0','A'],both:['A','D'],short:['A','S'],source:['X','A']}))$(id).onclick=()=>{pair=p;paint()};
+for(const id of ['l','r'])$(id).onchange=()=>{pair=[$('l').value,$('r').value];paint()};
+document.onkeydown=e=>{if(e.target.tagName==='SELECT'||$('zoom').open)return;if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)};init(location.hash.slice(1));
+</script></html>
